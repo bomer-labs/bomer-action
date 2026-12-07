@@ -47,6 +47,7 @@ jobs:
           PY
           sh -n /tmp/gl_scan.sh
           python3 tests/test_gitlab_mr_note.py
+          python3 tests/test_gitlab_scan_job.py
 
       # Examples are copy-paste material: a broken one fails in somebody else's pipeline, where they
       # have no reason to suspect us. Parsing is the cheap half of that promise.

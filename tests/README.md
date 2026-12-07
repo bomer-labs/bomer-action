@@ -3,6 +3,7 @@
 ```bash
 for t in tests/*.sh; do bash "$t" || exit 1; done
 python3 tests/test_gitlab_mr_note.py
+python3 tests/test_gitlab_scan_job.py
 shellcheck -S warning scan.sh scripts/*.sh tests/*.sh
 ```
 
@@ -62,6 +63,11 @@ cannot find its own previous comment and every push appends another copy until p
 template**, because `include: remote:` fetches exactly one file and a CI job that downloads code at
 run time to execute it is the thing this product exists to warn people about. So the test extracts
 the heredoc from the YAML and runs it against a stub GitLab API — testing a copy would test the copy.
+
+`tests/test_gitlab_scan_job.py` runs the template's scan script against a stub `java`: the findings reach the job
+log whatever the gate decided, a missing summary reads as an incomplete scan, the gate's exit code comes back
+unchanged, and the image's entrypoint is emptied (GitLab's Docker executor would otherwise hand `sh -c` to the
+Scanner).
 
 The properties it pins are the wrapper's, not the scanner's: **one note per merge request, updated
 in place** (without the marker lookup every push appends another copy, which is the GitHub failure

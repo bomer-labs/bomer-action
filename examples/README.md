@@ -40,8 +40,8 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/workspace -w 
 to keep the Scanner's caches.
 
 The exit code is the gate (`0` clean, `1` findings, `2` scan error) and `depproof-summary.md` is
-what your pipeline displays. If your CI replaces the image's entrypoint to run its own shell — GitLab
-does — call the scanner directly instead: `java -jar /app/app.jar scan …`.
+what your pipeline displays. If your CI runs its own shell in the image — GitLab does — empty the image's
+entrypoint (`entrypoint: [""]` on GitLab) and call the scanner directly: `java -jar /app/app.jar scan …`.
 
 ## Two defaults worth changing deliberately
 

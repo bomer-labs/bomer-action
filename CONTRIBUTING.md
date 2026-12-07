@@ -12,3 +12,4 @@
 
       for t in tests/*.sh; do bash "$t" || exit 1; done
       python3 tests/test_gitlab_mr_note.py
+python3 tests/test_gitlab_scan_job.py
