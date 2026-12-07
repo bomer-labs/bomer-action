@@ -32,7 +32,7 @@ For any other CI — Jenkins, CircleCI, Buildkite — the whole job is one `dock
 
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/workspace -w /workspace \
-  ghcr.io/depproof/depproof:v1 \
+  ghcr.io/depproof/depproof:v2 \
   scan --discover --root /workspace --output-dir /workspace --markdown --fail-on critical
 ```
 

@@ -49,7 +49,7 @@ jobs:
       #       ./gradlew -q "$p:dependencies" > "$dir/dependencies.txt"
       #     done
 
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
         with:
           # Now that an exact graph is available, refuse to report on anything less. Without this the
           # scan still warns — loudly, on the run page and in the PR comment — but exits 0, so a

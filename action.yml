@@ -212,7 +212,7 @@ inputs:
             # NODE_V8_COVERAGE: traces                                          # Node
             # PYTHONPATH: .github/depproof                                      # Python (sitecustomize)
           run: ./mvnw verify || true
-        - uses: depproof/depproof-action@v1
+        - uses: depproof/depproof-action@v2
           with:
             usage-from: traces
 
@@ -269,7 +269,7 @@ inputs:
 
   scanner-image:
     description: |
-      The Scanner image to run. Default: ghcr.io/depproof/depproof:v1. Set it to pin a digest
+      The Scanner image to run. Default: ghcr.io/depproof/depproof:v2. Set it to pin a digest
       (ghcr.io/depproof/depproof@sha256:...), to pull from a mirror inside a proxied or air-gapped network,
       or to try a pre-release. Whatever you set is exactly what runs, so pin by digest where you can.
     required: false
@@ -293,7 +293,7 @@ inputs:
         full URLs or raw traces.
 
       Must be a path INSIDE the workspace. Produce it with the setup step, whose outputs you set on your
-      test step: depproof/depproof-action/behaviour-setup@v1 (its `from` output is this value). It appends
+      test step: depproof/depproof-action/behaviour-setup@v2 (its `from` output is this value). It appends
       to your existing JAVA_TOOL_OPTIONS / NODE_OPTIONS / PYTHONPATH — never replacing them.
       A wrong or empty path turns the axis OFF for the run and warns; the scan is unaffected.
     required: false
@@ -490,7 +490,7 @@ inputs:
           permissions:
             security-events: write
           steps:
-            - uses: depproof/depproof-action@v1
+            - uses: depproof/depproof-action@v2
               with:
                 sarif: true
     required: false

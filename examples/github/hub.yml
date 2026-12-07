@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
         with:
           # ---- push the result ----
           report-to: https://hub.internal.example.com/api/v1/scans

@@ -8,7 +8,7 @@ branding:
 # Usage — set the outputs on YOUR TEST STEP only, never job-wide:
 #
 #   - id: behaviour
-#     uses: depproof/depproof-action/behaviour-setup@v1
+#     uses: depproof/depproof-action/behaviour-setup@v2
 #   - name: Test
 #     run: ./mvnw verify
 #     env:
@@ -16,7 +16,7 @@ branding:
 #       JAVA_TOOL_OPTIONS: ${{ steps.behaviour.outputs.java-tool-options }}
 #       NODE_OPTIONS: ${{ steps.behaviour.outputs.node-options }}
 #       PYTHONPATH: ${{ steps.behaviour.outputs.pythonpath }}
-#   - uses: depproof/depproof-action@v1
+#   - uses: depproof/depproof-action@v2
 #     with:
 #       behaviour-from: ${{ steps.behaviour.outputs.from }}
 #
@@ -37,7 +37,7 @@ inputs:
   scanner-image:
     description: |
       The Scanner image to copy the recorders from. Use the SAME value you give the scan step, so the
-      recorder your tests run under is the one that image's Scanner reads. Default: ghcr.io/depproof/depproof:v1.
+      recorder your tests run under is the one that image's Scanner reads. Default: ghcr.io/depproof/depproof:v2.
     required: false
     default: ''
   output:

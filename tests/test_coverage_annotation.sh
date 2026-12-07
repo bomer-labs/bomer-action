@@ -65,7 +65,7 @@ summary old.json '[{"path":"pom.xml","ecosystem":"Maven"}]'
 out="$(bash "$SCRIPT" "$TMP/old.json")"
 [ -z "$out" ]; check "says nothing about a scan that never reported fidelity" "inventing a claim the engine did not make" $?
 
-# This Action rolls on @v1 while the engine ships as an image, so a new Action WILL meet an older
+# This Action rolls on @v2 while the engine ships as an image, so a new Action WILL meet an older
 # engine. One that reports fidelity but not supersession cannot be filtered honestly — annotating
 # anyway would name every package.json beside its own lockfile.
 summary nosup.json '[{"path":"package.json","ecosystem":"npm","fidelity":"DECLARED_ONLY","fidelityReported":true,

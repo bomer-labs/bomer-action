@@ -80,7 +80,7 @@ failure path exits `0`.
 
 `action.yml` is YAML whose one composite step runs `scan.sh`, a short script that orders the steps
 kept in `scripts/scan_*.sh` — two languages that can each break independently, in a repository with
-no build step, where a break does not fail here but in a consumer's pipeline at `@v1`. CI therefore
+no build step, where a break does not fail here but in a consumer's pipeline at `@v2`. CI therefore
 parses `action.yml` and runs shellcheck over every script, warnings included.
 `test_action_template.sh` guards the action definition itself: a `run:` block that grows past
 GitHub's expression limit fails to compile for every consumer before anything executes.

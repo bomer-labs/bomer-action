@@ -3,7 +3,7 @@
 
 # Pulls and runs the Scanner, leaving its exit code in DEPPROOF_EXIT.
 #
-# The image is a multi-arch manifest at ghcr.io/depproof/depproof:v1 unless `scanner-image` says
+# The image is a multi-arch manifest at ghcr.io/depproof/depproof:v2 unless `scanner-image` says
 # otherwise (a digest pin, an internal mirror, a pre-release). `--rm` removes the container after exit.
 # The workspace is mounted read-write so SBOMs can be written back; depproof doesn't modify the source.
 # It runs as the runner's own user (see scanner_user_args), so what it writes there belongs to the runner.
@@ -13,7 +13,7 @@
 # scan.sh re-raises it verbatim at the end, so exit codes 1/2/3/4 keep their distinct meanings.
 run_scanner() {
   SCANNER_IMAGE="${INPUT_SCANNER_IMAGE:-}"
-  SCANNER_IMAGE="${SCANNER_IMAGE:-ghcr.io/depproof/depproof:v1}"
+  SCANNER_IMAGE="${SCANNER_IMAGE:-ghcr.io/depproof/depproof:v2}"
   set +e
   # SBOM author and signing. The private key is written to the runner's temporary directory — outside
   # the workspace, so no later upload step can sweep it up — mounted read-only, and deleted as soon as

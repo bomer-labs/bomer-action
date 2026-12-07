@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
         with:
           exclude: 'third_party/**,archive/**,**/testdata/**'
 
@@ -44,7 +44,7 @@ jobs:
         service: [checkout, payments, search]
     steps:
       - uses: actions/checkout@v4
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
         with:
           root: services/${{ matrix.service }}
           output-dir: services/${{ matrix.service }}

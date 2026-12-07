@@ -10,7 +10,7 @@
 set -uo pipefail
 
 IMAGE="${INPUT_SCANNER_IMAGE:-}"
-IMAGE="${IMAGE:-ghcr.io/depproof/depproof:v1}"
+IMAGE="${IMAGE:-ghcr.io/depproof/depproof:v2}"
 OUT_REL="${INPUT_OUTPUT:-.depproof/behaviour}"
 # .NET LOADED writes beside, not into, the BEHAVIOUR output: it is a LOADED trace, read by `usage-from`.
 LOADED_REL=".depproof/loaded"

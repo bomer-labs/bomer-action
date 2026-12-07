@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,14 +55,20 @@ That's it. On every PR + push to main, depproof scans your repo and fails the bu
 ```
 your repo
   .github/workflows/audit.yml        ← yours: triggers, steps, permissions, artifacts
-      └─ uses: depproof/depproof-action@v1
+      └─ uses: depproof/depproof-action@v2
               └─ pulls ghcr.io/depproof/depproof and runs the scan in it
 ```
 
 That `uses:` line is the whole integration. There is nothing to vendor, install, or keep in sync —
 no config file of ours in your repo, no runner dependencies (no local Java, Maven, Gradle or Node
-needed). `@v1` is a rolling major tag that picks up fixes; pin to a full version (`@v1.7.0`) or a
+needed). `@v2` is a rolling major tag that picks up fixes; pin to a full version (`@v2.0.0`) or a
 commit SHA if you would rather approve every change yourself.
+
+**Moving from `@v1`.** Change `@v1` to `@v2`; nothing else in a workflow changes. `@v2` runs Scanner 2.x, whose
+image never runs as root. The Action already runs it as the runner's own user. If you also call the image
+directly with `docker run`, add `--user "$(id -u):$(id -g)" -e HOME=/tmp`, or a scan that writes its reports
+into a directory only your user may write ends with exit 2. `@v1` keeps running Scanner 1.x and gets no
+further releases.
 
 The scan writes its results into the workspace — SBOMs, an HTML report, `depproof-summary.md` — and
 sets the exit code. Everything after that is your workflow's business: upload them, publish them,
@@ -96,7 +102,7 @@ self-contained by design — nothing is fetched at pipeline time.
 All inputs are optional. The defaults handle most repos.
 
 ```yaml
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     # Single file mode (skip auto-discovery)
     file: backend/pom.xml
@@ -339,13 +345,13 @@ The `depproof-summary.json` schema is stable for v1 — safe to consume from dow
 
 ### Signed SBOMs, and keeping them with the release
 
-Requires Scanner 1.1 or later, which the default `ghcr.io/depproof/depproof:v1` image is from Action v1.7.0.
+Requires Scanner 1.1 or later; the default `ghcr.io/depproof/depproof:v2` image (Action v2) is Scanner 2.x.
 
 ```yaml
 permissions:
   contents: write          # only needed for release-sbom
 steps:
-  - uses: depproof/depproof-action@v1
+  - uses: depproof/depproof-action@v2
     with:
       sbom-author: "Acme Platform Security"
       sign-key: ${{ secrets.SBOM_SIGNING_KEY }}          # unencrypted PKCS#8 PEM
@@ -386,7 +392,7 @@ directly; there is no input for it because it runs after your build, not in the 
       -e DEPPROOF_REPORT_TOKEN \
       -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_WORKFLOW_REF \
       -v "$GITHUB_WORKSPACE":/workspace -w /workspace \
-      ghcr.io/depproof/depproof:v1 record-artifact \
+      ghcr.io/depproof/depproof:v2 record-artifact \
         --hub https://hub.example.com/api/v1/artifacts \
         --repo "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" \
         --digest "${{ steps.build.outputs.digest }}" --name ghcr.io/acme/api
@@ -421,7 +427,7 @@ steps:
     run: |
       docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e DEPPROOF_REPORT_TOKEN \
         -v "$GITHUB_WORKSPACE":/workspace -w /workspace \
-        ghcr.io/depproof/depproof:v1 vex \
+        ghcr.io/depproof/depproof:v2 vex \
           --hub https://hub.example.com/api/v1/vex --repo "$GITHUB_REPOSITORY" \
           --public-key .github/depproof-vex.pub.pem --out vex
       # Attach only what verified: the signed file is written only when the signature checks out.
@@ -527,12 +533,12 @@ A baseline records what was already there, so the gate starts catching what is *
 
 ```yaml
 # once, to create the file
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     write-baseline: true      # download depproof-baseline.json from the artifacts and commit it
 
 # from then on
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     baseline: depproof-baseline.json
 ```
@@ -567,7 +573,7 @@ permissions:
   contents: read
   security-events: write
 steps:
-  - uses: depproof/depproof-action@v1
+  - uses: depproof/depproof-action@v2
     with:
       sarif: true
 ```
@@ -607,7 +613,7 @@ Set one environment variable on your existing test step, then point the action a
     JAVA_TOOL_OPTIONS: -Xlog:class+load=info:file=traces/trace-%p.log
   run: ./mvnw verify || true      # a partial suite still yields a valid trace
 
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     usage-from: traces
 ```
@@ -623,13 +629,13 @@ For .NET, the startup hook ships in the Scanner image and the `behaviour-setup` 
 
 ```yaml
 - id: behaviour
-  uses: depproof/depproof-action/behaviour-setup@v1
+  uses: depproof/depproof-action/behaviour-setup@v2
 - name: Test
   env:
     DOTNET_STARTUP_HOOKS: ${{ steps.behaviour.outputs.dotnet-startup-hooks }}
     DEPPROOF_LOADED_DIR: ${{ steps.behaviour.outputs.loaded-dir }}
   run: dotnet test
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     usage-from: ${{ steps.behaviour.outputs.loaded-from }}
 ```
@@ -645,7 +651,7 @@ an absence. Surefire and Failsafe, Gradle, pytest (`--junitxml`), jest-junit and
 write it.
 
 ```yaml
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     usage-from: traces
     usage-tests: target/surefire-reports    # Gradle: build/test-results
@@ -706,7 +712,7 @@ until it is ready, stop it, and tell the scan the trace came from a startup (`us
     curl -fsS http://localhost:8080/ >/dev/null || true
     kill -TERM "$APP"; wait "$APP" || true
 
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     usage-from: traces
     usage-run: startup
@@ -737,7 +743,7 @@ The `behaviour-setup` step places the recorders and hands back the settings to p
 
 ```yaml
 - id: behaviour
-  uses: depproof/depproof-action/behaviour-setup@v1
+  uses: depproof/depproof-action/behaviour-setup@v2
 
 - name: Install
   env:
@@ -753,7 +759,7 @@ The `behaviour-setup` step places the recorders and hands back the settings to p
     PYTHONPATH: ${{ steps.behaviour.outputs.pythonpath }}
   run: npm test
 
-- uses: depproof/depproof-action@v1
+- uses: depproof/depproof-action@v2
   with:
     report-to: https://hub.example.com/api/v1/scans
     report-token: ${{ secrets.DEPPROOF_HUB_TOKEN }}

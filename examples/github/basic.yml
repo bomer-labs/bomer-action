@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: depproof/depproof-action@v1
+      - uses: depproof/depproof-action@v2
         # Defaults worth knowing, all overridable:
         #   fail-on: critical      — the gate. `none` reports without ever failing the build.
         #   job-summary: true      — the verdict and findings on the run page.

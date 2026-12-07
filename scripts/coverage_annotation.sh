@@ -44,7 +44,7 @@ except Exception:
 # is how we tell "looked and found everything" from "this engine never looked". Say nothing about a
 # scan that never made the claim, rather than inventing a clean bill of health or a false alarm.
 #
-# `superseded` has to be PRESENT, not merely falsy. This Action ships on a rolling `@v1` tag while
+# `superseded` has to be PRESENT, not merely falsy. This Action ships on a rolling `@v2` tag while
 # the engine ships as an image, so a runner can pair a new Action with an older engine — and an
 # engine that never stated supersession cannot be filtered honestly. Deriving it here from the paths
 # instead would be a third copy of that rule; annotating without it would name every package.json

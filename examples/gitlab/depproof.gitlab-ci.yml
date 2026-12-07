@@ -36,7 +36,7 @@
   # it the job shell as arguments, so the scanner would read `sh -c ...` as files to scan. An empty entrypoint
   # lets the job script run in the image's shell.
   image:
-    name: ghcr.io/depproof/depproof:v1
+    name: ghcr.io/depproof/depproof:v2
     entrypoint: [""]
   variables:
     DEPPROOF_FAIL_ON: "critical"
@@ -45,7 +45,7 @@
     DEPPROOF_EXTRA_ARGS: ""
   script:
     # The entrypoint is emptied above so this script can run, so the jar is invoked directly. This is the
-    # one line that differs from `docker run ghcr.io/depproof/depproof:v1 scan ...` anywhere else.
+    # one line that differs from `docker run ghcr.io/depproof/depproof:v2 scan ...` anywhere else.
     - |
       set -eu
       set -- scan --discover --root "$DEPPROOF_ROOT" --output-dir . --markdown --html \

@@ -38,7 +38,7 @@ try:
 except Exception:
     sys.exit(0)
 
-# `enrichmentReachReported` has to be PRESENT and true. This Action ships on a rolling @v1 tag while
+# `enrichmentReachReported` has to be PRESENT and true. This Action ships on a rolling @v2 tag while
 # the engine ships as an image, so a runner can pair a new Action with an older engine — and that
 # engine defaults enrichmentReach to REACHED simply so its payload parses. Treating the default as
 # an assertion would print "all sources reached" for a scanner that never checked — the very failure

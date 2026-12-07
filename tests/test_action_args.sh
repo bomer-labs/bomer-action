@@ -266,16 +266,16 @@ argv | grep -qx -- "--fail-on-behaviour"
 check "no hub, no gate" \
       "a build would fail on evidence nothing could judge — the hub is what decides new" $?
 
-# `scanner-image` — which Scanner runs. Unset must stay exactly `:v1`, because Action @v1 always runs Scanner
-# :v1 and every consumer relies on that; set, it must be what runs, or a digest pin or an internal mirror is
+# `scanner-image` — which Scanner runs. Unset must stay exactly `:v2`, because Action @v2 always runs Scanner
+# :v2 and every consumer relies on that; set, it must be what runs, or a digest pin or an internal mirror is
 # silently ignored.
 run "${BASE[@]}"
-grep -q -- "ghcr.io/depproof/depproof:v1 " "$H/docker.args"
-check "an unset scanner-image runs ghcr.io/depproof/depproof:v1" \
+grep -q -- "ghcr.io/depproof/depproof:v2 " "$H/docker.args"
+check "an unset scanner-image runs ghcr.io/depproof/depproof:v2" \
       "every existing consumer would silently change Scanner" $?
 
 run "${BASE[@]}" IN_SCANNER_IMAGE=registry.internal/mirror/depproof@sha256:abc123
-grep -q -- "registry.internal/mirror/depproof@sha256:abc123 " "$H/docker.args" && ! grep -q -- "depproof:v1" "$H/docker.args"
+grep -q -- "registry.internal/mirror/depproof@sha256:abc123 " "$H/docker.args" && ! grep -q -- "depproof:v2" "$H/docker.args"
 check "scanner-image is exactly what runs" \
       "a digest pin or an air-gapped mirror would be ignored and the public tag pulled instead" $?
 
@@ -285,7 +285,7 @@ check "scanner-image is exactly what runs" \
 user_arg() { argv | grep -A1 -x -- "--user" | tail -n 1; }
 run "${BASE[@]}"
 [ "$(user_arg)" = "$(cat "$H/runner.ids")" ] && argv | grep -qx -- "HOME=/tmp" \
-  && [ "$(argv | grep -n -x -- "--user" | cut -d: -f1)" -lt "$(argv | grep -n -- "depproof:v1" | cut -d: -f1)" ]
+  && [ "$(argv | grep -n -x -- "--user" | cut -d: -f1)" -lt "$(argv | grep -n -- "depproof:v2" | cut -d: -f1)" ]
 check "the Scanner runs as the runner's own user, with a HOME it can write" \
       "reports land root-owned in the workspace, or the Scanner cannot write its caches" $?
 
