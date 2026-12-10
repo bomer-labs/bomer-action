@@ -94,7 +94,7 @@ inputs:
   sign-key:
     description: |
       A private key (unencrypted PKCS#8 PEM: EC P-256/P-384, RSA or Ed25519) to sign every SBOM with,
-      as a CycloneDX JSF signature. Pass it from a secret: `sign-key: ${{ secrets.SBOM_SIGNING_KEY }}`.
+      as a CycloneDX JSF signature. Pass it from a repository secret, for example one named SBOM_SIGNING_KEY; never paste the key itself.
       It is written to the runner's temporary directory, mounted read-only into the Scanner and deleted
       after the scan — never into the workspace and never on a command line. Needs Scanner 1.1 or later.
     required: false
