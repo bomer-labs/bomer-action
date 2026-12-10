@@ -1,0 +1,13 @@
+{
+  "name": "depproof-action-smoke",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three small dependencies for the smoke test of the action itself.",
+  "dependencies": {
+    "lodash": "4.18.1",
+    "ms": "2.1.3"
+  },
+  "devDependencies": {
+    "minimist": "1.2.8"
+  }
+}
