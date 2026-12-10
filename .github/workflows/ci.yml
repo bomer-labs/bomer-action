@@ -105,3 +105,26 @@ jobs:
           print(f"behaviour-setup OK — {len(spec['outputs'])} outputs, all written")
           PY
           bash -n scripts/behaviour_setup.sh
+
+  # The action, loaded and run by GitHub itself. Everything above tests what the action executes; none
+  # of it asks whether GitHub can LOAD the action, and an action that cannot load fails for every
+  # consumer before a single line runs. Releases have shipped in that state with every other test
+  # green. A release is tagged only from a commit where this job passed.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+
+      - name: Run the action from this commit
+        uses: ./
+        with:
+          file: tests/smoke/package-lock.json
+          fail-on: none
+          pr-comment: false
+
+      - name: The scan wrote its SBOM and its summary
+        run: |
+          ls depproof-sbom*.json >/dev/null 2>&1 || { echo "::error::the action ran but wrote no SBOM"; exit 1; }
+          test -s depproof-summary.md || { echo "::error::the action ran but wrote no summary"; exit 1; }
+          head -5 depproof-summary.md
