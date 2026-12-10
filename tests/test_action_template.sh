@@ -74,4 +74,17 @@ PY
   fi
 fi
 
+# --- 4. action.yml may only use the contexts a composite action is given ----------------------
+# GitHub evaluates every ${{ }} in action.yml, descriptions included, and an action has no `secrets`,
+# `env` or `vars` context. One such expression anywhere, even in an example inside a description, makes
+# the action fail to load for every consumer before any line runs.
+foreign=$(grep -n '\${{' action.yml | grep -v '\${{ *\(inputs\|github\)\.' || true)
+if [ -n "$foreign" ]; then
+  say FAIL "action.yml has an expression outside the inputs and github contexts -- the action will not load"
+  printf '%s\n' "$foreign" | head -5 | sed 's/^/         /'
+  fail=1
+else
+  say ok "action.yml uses only the inputs and github contexts"
+fi
+
 exit $fail
