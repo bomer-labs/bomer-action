@@ -2,7 +2,8 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    # A release branch is checked like main: a backported release is tagged only from a commit that passed here.
+    branches: [main, 'release/**']
   pull_request:
 
 permissions:
