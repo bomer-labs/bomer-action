@@ -4,6 +4,9 @@ on:
   push:
     # A release branch is checked like main: a backported release is tagged only from a commit that passed here.
     branches: [main, 'release/**']
+    # Every release tag, the rolling vN included: the action is loaded and run at the tag itself, so a
+    # release that GitHub cannot load shows red within minutes of being tagged.
+    tags: ['v*']
   pull_request:
 
 jobs:
